@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Minus, Plus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { aiPrototypes } from "@/data/portfolio";
 
 export default function AiIndexSection() {
@@ -10,80 +10,82 @@ export default function AiIndexSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="ai-technology" className="ai-dark-band">
-      <div className="section-shell">
-        <div className="ai-dark-header">
+    <section id="ai-technology" className="obsidian-glass-section">
+      <div className="obsidian-ambient" aria-hidden="true" />
+      <div className="section-shell obsidian-inner">
+        <div className="obsidian-header">
           <div>
-            <p className="eyebrow ai-dark-eyebrow">
+            <p className="eyebrow dark-eyebrow">
               05 / AI &amp; TECHNOLOGY — SUPPORTING CAPABILITY
             </p>
             <h2>
-              Practical tools built
-              <br />
-              around <em>studio workflows.</em>
+              Practical tools built{" "}
+              <span className="dark-heading-muted">around studio work.</span>
             </h2>
           </div>
 
-          <div className="ai-dark-copy">
+          <div className="obsidian-copy">
             <p>
-              Alongside my core work as an apparel graphic designer, I use AI
+              Alongside my primary work in apparel graphic design, I use AI
               coding assistants to prototype focused tools for product research,
-              visual audits and workflow tracking. My role is understanding the
-              real apparel bottleneck, shaping requirements, testing outputs and
-              iterating for usefulness.
+              visual audits and workflow tracking. My role starts with framing
+              the real apparel problem, testing outputs and refining usability.
             </p>
-            <p className="ai-dark-clarifier">
-              Honest positioning: These are AI-assisted prototypes — not
-              enterprise software independently engineered by a developer.
+            <p className="obsidian-clarifier">
+              Honest positioning: These are AI-assisted workflow prototypes —
+              not enterprise software independently engineered by a developer.
             </p>
           </div>
         </div>
 
-        <div className="ai-index-list">
+        <div className="dark-glass-stack">
           {aiPrototypes.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
                 key={item.title}
-                className={`ai-index-item ${isOpen ? "is-open" : ""}`}
+                className={`dark-glass-card ${isOpen ? "is-open" : ""}`}
               >
                 <button
                   type="button"
-                  className="ai-index-trigger"
+                  className="dark-glass-trigger"
                   aria-expanded={isOpen}
                   aria-controls={`ai-panel-${item.number}`}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                 >
-                  <span className="ai-index-num">{item.number}</span>
-                  <div className="ai-index-heading">
+                  <span className="dark-glass-num">{item.number}</span>
+                  <div className="dark-glass-title">
                     <h3>{item.title}</h3>
-                    <span className="ai-index-tag">{item.tag}</span>
+                    <span>{item.tag}</span>
                   </div>
-                  <span className="ai-index-status">{item.status}</span>
-                  <span className="ai-index-icon" aria-hidden="true">
-                    {isOpen ? <Minus size={16} strokeWidth={1.6} /> : <Plus size={16} strokeWidth={1.6} />}
-                  </span>
+                  <span className="dark-status-pill">{item.status}</span>
+                  <ChevronDown
+                    size={18}
+                    strokeWidth={1.7}
+                    className={`dark-chevron ${isOpen ? "is-rotated" : ""}`}
+                    aria-hidden="true"
+                  />
                 </button>
 
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
                       id={`ai-panel-${item.number}`}
-                      className="ai-index-panel"
+                      className="dark-glass-panel"
                       initial={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <div className="ai-index-panel-inner">
+                      <div className="dark-glass-panel-inner">
                         <div>
-                          <span className="ai-detail-label">OVERVIEW</span>
+                          <span className="dark-detail-label">OVERVIEW</span>
                           <p>{item.summary}</p>
                         </div>
                         <div>
-                          <span className="ai-detail-label">MY CONTRIBUTION</span>
+                          <span className="dark-detail-label">MY CONTRIBUTION</span>
                           <p>{item.myRole}</p>
-                          <small className="ai-detail-note">{item.note}</small>
+                          <small>{item.note}</small>
                         </div>
                       </div>
                     </motion.div>

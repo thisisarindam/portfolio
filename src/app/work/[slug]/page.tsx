@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { notFound } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import StudyPlateShowcase from "@/components/StudyPlateShowcase";
 import { getStudyBySlug, portfolioStudies } from "@/data/portfolio";
-import { notFound } from "next/navigation";
 
 interface StudyPageProps {
   params: Promise<{ slug: string }>;
@@ -47,51 +47,46 @@ export default async function StudyDetailPage({ params }: StudyPageProps) {
   const nextStudy = portfolioStudies[(currentIdx + 1) % portfolioStudies.length];
 
   return (
-    <div id="top">
+    <div id="top" className="page-shell">
       <SiteHeader />
 
       <main id="main-content" className="study-detail-page">
-        {/* Top breadcrumb */}
         <div className="section-shell study-breadcrumb">
-          <Link href={`/#${study.discipline}`}>
+          <Link href={`/#${study.discipline}`} className="btn-glass btn-sm">
             <ArrowLeft size={14} strokeWidth={1.8} />
             <span>Back to {study.discipline.replace("-", " ")}</span>
           </Link>
-          <span className="breadcrumb-index">
+          <span className="pill-label">
             STUDY {study.number} OF 0{portfolioStudies.length}
           </span>
         </div>
 
-        {/* Magazine masthead hero */}
         <section className="section-shell study-hero">
-          <p className="eyebrow">
-            {study.number} / {study.categoryLabel}
-          </p>
+          <span className="pill-label">
+            {study.number} · {study.categoryLabel}
+          </span>
           <h1>{study.title}</h1>
           <p className="study-subtitle">{study.subtitle}</p>
 
           {study.isPlaceholder && (
-            <div className="study-demo-banner" role="note">
-              <span>DEMO PLACEHOLDER</span>
+            <div className="glass-note-bar study-banner" role="note">
+              <span className="note-pill">DEMO PLACEHOLDER</span>
               <p>
-                This page demonstrates the presentation structure for a real
-                apparel design case study. All visuals and brief text below are
-                placeholders ready to be swapped with your approved artwork in{" "}
+                This page demonstrates the layout for a real apparel design case
+                study. Replace placeholder visuals and copy anytime inside{" "}
                 <code>src/data/portfolio.ts</code>.
               </p>
             </div>
           )}
         </section>
 
-        {/* Interactive cover plate, story brief & varied plate rhythm with lightbox */}
         <StudyPlateShowcase study={study} />
 
-        {/* Previous / Next study navigation */}
         <nav
           className="section-shell study-pagination"
           aria-label="Previous and next portfolio study"
         >
-          <Link href={`/work/${prevStudy.slug}`} className="pagination-link" data-cursor="PREV">
+          <Link href={`/work/${prevStudy.slug}`} className="glass-surface pagination-glass">
             <span className="pagination-label">
               <ArrowLeft size={13} strokeWidth={1.8} /> PREVIOUS STUDY
             </span>
@@ -102,8 +97,7 @@ export default async function StudyDetailPage({ params }: StudyPageProps) {
 
           <Link
             href={`/work/${nextStudy.slug}`}
-            className="pagination-link is-next"
-            data-cursor="NEXT"
+            className="glass-surface pagination-glass is-next"
           >
             <span className="pagination-label">
               NEXT STUDY <ArrowRight size={13} strokeWidth={1.8} />

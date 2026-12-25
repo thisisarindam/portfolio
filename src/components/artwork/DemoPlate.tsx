@@ -173,8 +173,8 @@ function EmblemLabelsArt({ swatches }: { swatches: Swatch[] }) {
         <circle cx="48" cy="59" r="24" fill={ochre} />
         <circle cx="48" cy="59" r="9" fill="#f5f0e6" />
         <line x1="100" y1="26" x2="100" y2="92" stroke={ink} strokeOpacity="0.16" />
-        <text x="128" y="48" fill={ink} fontFamily="Georgia, serif" fontSize="22" letterSpacing="2">GARMENT MARK SYSTEM</text>
-        <text x="128" y="70" fill={olive} fontSize="9.5" fontWeight="700" letterSpacing="2.4">VECTOR OUTLINES · MINIMUM-SIZE LEGIBILITY · TRIM SPECS</text>
+        <text x="128" y="48" fill={ink} fontFamily="Georgia, serif" fontSize="21" letterSpacing="1.6">GARMENT MARK SYSTEM</text>
+        <text x="128" y="70" fill={olive} fontSize="8.2" fontWeight="700" letterSpacing="1.5">VECTOR OUTLINES · MIN-SIZE LEGIBILITY · TRIM SPECS</text>
         <line x1="128" y1="84" x2="430" y2="84" stroke={ochre} strokeWidth="1.5" strokeDasharray="6 5" />
       </g>
     </svg>
@@ -235,7 +235,7 @@ function ColourwayStudyArt({ swatches }: { swatches: Swatch[] }) {
 
   const rawBands = [
     { bg: c1, dot: c3, label: "CW · 01" },
-    { bg: c2, dot: c4, label: "CW · 02" },
+    { bg: c2, dot: c3, label: "CW · 02" },
     { bg: c3, dot: c4, label: "CW · 03" },
     { bg: c4, dot: c3, label: "CW · 04" },
   ];

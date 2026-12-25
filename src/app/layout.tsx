@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { DM_Sans, Playfair_Display } from "next/font/google";
-import EditorialCursor from "@/components/EditorialCursor";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -55,12 +46,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
+    <html lang="en" className={inter.variable}>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <EditorialCursor />
+        {/* Soft luminous ambient backdrop for frosted glass refraction */}
+        <div className="ambient-stage" aria-hidden="true">
+          <span className="ambient-orb orb-a" />
+          <span className="ambient-orb orb-b" />
+          <span className="ambient-orb orb-c" />
+          <span className="ambient-orb orb-d" />
+        </div>
         {children}
       </body>
     </html>

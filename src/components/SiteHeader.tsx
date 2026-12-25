@@ -3,16 +3,16 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { siteProfile } from "@/data/portfolio";
 
 const navLinks = [
-  { num: "01", label: "Apparel", id: "apparel-graphics", href: "/#apparel-graphics" },
-  { num: "02", label: "Textile", id: "textile-print", href: "/#textile-print" },
-  { num: "03", label: "Development", id: "design-development", href: "/#design-development" },
-  { num: "05", label: "AI & Tech", id: "ai-technology", href: "/#ai-technology" },
-  { num: "06", label: "About", id: "about", href: "/#about" },
-  { num: "07", label: "Contact", id: "contact", href: "/#contact" },
+  { label: "Apparel", id: "apparel-graphics", href: "/#apparel-graphics" },
+  { label: "Textile", id: "textile-print", href: "/#textile-print" },
+  { label: "Development", id: "design-development", href: "/#design-development" },
+  { label: "AI & Tech", id: "ai-technology", href: "/#ai-technology" },
+  { label: "About", id: "about", href: "/#about" },
+  { label: "Contact", id: "contact", href: "/#contact" },
 ];
 
 export default function SiteHeader() {
@@ -20,15 +20,13 @@ export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
 
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 28);
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
+        setActiveId("contact");
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -67,8 +65,8 @@ export default function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className={`site-header-bar ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="site-header">
+    <header className={`glass-nav-wrapper ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="glass-nav-bar">
         <Link
           className="wordmark"
           href="/"
@@ -76,20 +74,30 @@ export default function SiteHeader() {
           onClick={() => setMenuOpen(false)}
         >
           <span className="wordmark-mark">{siteProfile.monogram}</span>
-          <span>{siteProfile.name.toUpperCase()}</span>
+          <span className="wordmark-name">{siteProfile.name}</span>
         </Link>
 
         <nav className="main-nav" aria-label="Main navigation">
-          {navLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={activeId === item.id ? "is-active" : ""}
-              aria-current={activeId === item.id ? "true" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navLinks.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={isActive ? "is-active" : ""}
+                aria-current={isActive ? "true" : undefined}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavPill"
+                    className="nav-active-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="nav-link-text">{item.label}</span>
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="header-right">
@@ -97,7 +105,7 @@ export default function SiteHeader() {
             className="header-cta"
             href={`mailto:${siteProfile.email}?subject=Apparel%20Design%20Portfolio%20Enquiry`}
           >
-            Connect <span aria-hidden="true">↗</span>
+            Connect
           </a>
 
           <button
@@ -108,44 +116,40 @@ export default function SiteHeader() {
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? <X size={20} strokeWidth={1.6} /> : <Menu size={20} strokeWidth={1.6} />}
+            {menuOpen ? <X size={18} strokeWidth={1.8} /> : <Menu size={18} strokeWidth={1.8} />}
           </button>
         </div>
       </div>
 
-      {/* Razor-thin reading progress hairline */}
-      <motion.div
-        className="reading-progress"
-        style={{ scaleX }}
-        aria-hidden="true"
-      />
-
-      {menuOpen && (
-        <nav
-          id="mobile-navigation"
-          className="mobile-nav"
-          aria-label="Mobile navigation"
-        >
-          <div className="section-shell mobile-nav-inner">
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            id="mobile-navigation"
+            className="mobile-nav"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
             {navLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
               >
-                <span className="mobile-nav-num">{item.num}</span>
-                <span>{item.label}</span>
+                {item.label}
               </Link>
             ))}
             <a
               className="mobile-nav-email"
               href={`mailto:${siteProfile.email}?subject=Apparel%20Design%20Portfolio%20Enquiry`}
             >
-              {siteProfile.email} ↗
+              {siteProfile.email}
             </a>
-          </div>
-        </nav>
-      )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

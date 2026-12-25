@@ -27,10 +27,10 @@ function toLightboxItems(studies: PortfolioStudy[]): LightboxPlateItem[] {
   }));
 }
 
-/* ── 01. APPAREL GRAPHICS: Asymmetrical Magazine Lookbook Spreads ─────────── */
+/* ── 01. APPAREL GRAPHICS: Frosted Glass Showcase ─────────────────────────── */
 
 export function ApparelSpreadChapter({ section, studies }: ChapterProps) {
-  const [viewMode, setViewMode] = useState<"editorial" | "index">("editorial");
+  const [viewMode, setViewMode] = useState<"showcase" | "index">("showcase");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -39,29 +39,35 @@ export function ApparelSpreadChapter({ section, studies }: ChapterProps) {
   const lightboxItems = toLightboxItems(studies);
 
   return (
-    <section id={section.id} className="chapter-band">
+    <section id={section.id} className="glass-section">
       <div className="section-shell">
         <div className="chapter-head">
           <div>
             <p className="eyebrow">{section.eyebrow}</p>
             <h2>
-              {section.headingLead}
-              <br />
-              <em>{section.headingEm}</em>
+              {section.headingLead}{" "}
+              <span className="heading-muted">{section.headingEm}</span>
             </h2>
           </div>
 
           <div className="section-heading-right">
             <p className="section-intro">{section.intro}</p>
-            <div className="view-toggle" role="group" aria-label="Apparel display mode">
+            <div className="segmented-control" role="group" aria-label="Apparel display mode">
               <button
                 type="button"
-                className={viewMode === "editorial" ? "is-active" : ""}
-                aria-pressed={viewMode === "editorial"}
-                onClick={() => setViewMode("editorial")}
+                className={viewMode === "showcase" ? "is-active" : ""}
+                aria-pressed={viewMode === "showcase"}
+                onClick={() => setViewMode("showcase")}
               >
+                {viewMode === "showcase" && (
+                  <motion.span
+                    layoutId="apparelSegPill"
+                    className="segmented-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
                 <LayoutGrid size={13} strokeWidth={1.8} />
-                <span>Editorial</span>
+                <span>Showcase</span>
               </button>
               <button
                 type="button"
@@ -69,38 +75,44 @@ export function ApparelSpreadChapter({ section, studies }: ChapterProps) {
                 aria-pressed={viewMode === "index"}
                 onClick={() => setViewMode("index")}
               >
+                {viewMode === "index" && (
+                  <motion.span
+                    layoutId="apparelSegPill"
+                    className="segmented-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
                 <List size={13} strokeWidth={1.8} />
-                <span>Index</span>
+                <span>List</span>
               </button>
             </div>
           </div>
         </div>
 
         <AnimatePresence mode="wait">
-          {viewMode === "editorial" ? (
+          {viewMode === "showcase" ? (
             <motion.div
-              key="editorial"
+              key="showcase"
               initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="lookbook-spread"
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="apparel-glass-layout"
             >
-              {/* Commanding horizontal feature plate */}
+              {/* Sweeping Hero Glass Panel */}
               {lead && (
-                <MotionReveal className="lookbook-feature">
-                  <div className="lookbook-feature-plate">
+                <MotionReveal className="glass-surface glass-feature-card">
+                  <div className="glass-feature-media">
                     <button
                       type="button"
                       className="plate-inspect-trigger"
                       onClick={() => setLightboxIdx(0)}
                       aria-label={`Inspect ${lead.title} full screen`}
-                      data-cursor="INSPECT"
                     >
                       <DemoPlate
                         kind={lead.coverKind}
                         swatches={lead.swatches}
-                        stamp={`STUDY ${lead.number} · LEAD PLACEHOLDER`}
+                        stamp={`STUDY ${lead.number} · PLACEHOLDER`}
                         footnote="DEMO VISUAL — REPLACE WITH YOUR ARTWORK"
                         imageSrc={lead.coverImageSrc}
                         imageAlt={lead.coverImageAlt ?? lead.title}
@@ -108,61 +120,50 @@ export function ApparelSpreadChapter({ section, studies }: ChapterProps) {
                     </button>
                   </div>
 
-                  <div className="lookbook-feature-meta">
-                    <p className="project-category">
-                      {lead.number} / {lead.categoryLabel}
-                    </p>
+                  <div className="glass-feature-info">
+                    <span className="pill-label">{lead.categoryLabel}</span>
                     <h3>
                       <Link href={`/work/${lead.slug}`}>{lead.title}</Link>
                     </h3>
-                    <p className="lookbook-copy">{lead.summary}</p>
+                    <p className="feature-summary">{lead.summary}</p>
 
-                    <div className="lookbook-swatch-row">
+                    <div className="swatch-row">
                       {lead.swatches.map((sw) => (
-                        <span
-                          key={sw.name}
-                          className="named-swatch"
-                          title={sw.hex}
-                        >
+                        <span key={sw.name} className="named-swatch" title={sw.hex}>
                           <i style={{ backgroundColor: sw.hex }} aria-hidden="true" />
                           <span>{sw.name}</span>
                         </span>
                       ))}
                     </div>
 
-                    <div className="lookbook-actions">
-                      <Link href={`/work/${lead.slug}`} className="button button-dark">
-                        <span>Open study brief</span>
+                    <div className="card-actions">
+                      <Link href={`/work/${lead.slug}`} className="btn-primary btn-sm">
+                        <span>View study</span>
                         <ArrowUpRight size={14} strokeWidth={1.8} />
                       </Link>
                       <button
                         type="button"
-                        className="quiet-inspect-btn"
+                        className="btn-glass btn-sm"
                         onClick={() => setLightboxIdx(0)}
                       >
                         <Expand size={13} strokeWidth={1.8} />
-                        <span>Inspect plate</span>
+                        <span>Inspect</span>
                       </button>
                     </div>
                   </div>
                 </MotionReveal>
               )}
 
-              {/* Staggered asymmetric companion pair */}
-              <div className="lookbook-pair">
+              {/* Clean Paired Glass Showcases */}
+              <div className="glass-pair-grid">
                 {companions.map((study, idx) => (
-                  <MotionReveal
-                    key={study.slug}
-                    delay={idx * 0.08}
-                    className={`lookbook-pair-item ${idx === 1 ? "is-offset" : ""}`}
-                  >
-                    <article>
+                  <MotionReveal key={study.slug} delay={idx * 0.06}>
+                    <article className="glass-surface glass-study-card">
                       <button
                         type="button"
                         className="plate-inspect-trigger"
                         onClick={() => setLightboxIdx(idx + 1)}
                         aria-label={`Inspect ${study.title} full screen`}
-                        data-cursor="INSPECT"
                       >
                         <DemoPlate
                           kind={study.coverKind}
@@ -174,30 +175,34 @@ export function ApparelSpreadChapter({ section, studies }: ChapterProps) {
                         />
                       </button>
 
-                      <div className="lookbook-item-info">
-                        <div className="project-meta-row">
-                          <span className="project-category">
-                            {study.number} / {study.categoryLabel}
-                          </span>
-                          <Link
-                            href={`/work/${study.slug}`}
-                            className="project-open-cue"
-                            data-cursor="OPEN"
+                      <div className="glass-card-body">
+                        <div className="card-meta-top">
+                          <span className="pill-label">{study.categoryLabel}</span>
+                          <button
+                            type="button"
+                            className="icon-circle-btn"
+                            onClick={() => setLightboxIdx(idx + 1)}
+                            aria-label={`Zoom ${study.title}`}
                           >
-                            Read brief <ArrowUpRight size={13} strokeWidth={1.8} />
-                          </Link>
+                            <Expand size={14} strokeWidth={1.8} />
+                          </button>
                         </div>
+
                         <h3>
                           <Link href={`/work/${study.slug}`}>{study.title}</Link>
                         </h3>
                         <p>{study.summary}</p>
-                        <div className="lookbook-item-foot">
+
+                        <div className="card-meta-bottom">
                           <div className="mini-swatches" aria-label="Study colours">
                             {study.swatches.map((sw) => (
                               <span key={sw.name} title={sw.name} style={{ backgroundColor: sw.hex }} />
                             ))}
                           </div>
-                          <span className="project-tags">{study.tags.join(" · ")}</span>
+                          <Link href={`/work/${study.slug}`} className="card-open-link">
+                            <span>Open study</span>
+                            <ArrowUpRight size={13} strokeWidth={1.8} />
+                          </Link>
                         </div>
                       </div>
                     </article>
@@ -212,28 +217,26 @@ export function ApparelSpreadChapter({ section, studies }: ChapterProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
               transition={{ duration: 0.25 }}
-              className="study-index-list"
+              className="glass-surface glass-list-panel"
             >
               {studies.map((study) => (
-                <Link key={study.slug} href={`/work/${study.slug}`} className="study-index-row">
-                  <span className="index-num">{study.number}</span>
-                  <div className="index-main">
+                <Link key={study.slug} href={`/work/${study.slug}`} className="glass-list-row">
+                  <span className="list-num">{study.number}</span>
+                  <div className="list-main">
                     <h3>{study.title}</h3>
                     <p>{study.subtitle}</p>
                   </div>
-                  <span className="index-category">{study.categoryLabel}</span>
-                  <div className="index-status">{study.isPlaceholder ? "DEMO" : "LIVE"}</div>
-                  <span className="index-arrow" aria-hidden="true">
-                    <ArrowUpRight size={16} strokeWidth={1.6} />
-                  </span>
+                  <span className="list-cat">{study.categoryLabel}</span>
+                  <span className="demo-tag">{study.isPlaceholder ? "DEMO" : "LIVE"}</span>
+                  <ArrowUpRight size={16} strokeWidth={1.7} className="list-arrow" aria-hidden="true" />
                 </Link>
               ))}
             </motion.div>
           )}
         </AnimatePresence>
 
-        <div className="portfolio-note">
-          <span>DEMO NOTE</span>
+        <div className="glass-note-bar">
+          <span className="note-pill">DEMO NOTE</span>
           <p>{section.note}</p>
         </div>
       </div>
@@ -248,14 +251,10 @@ export function ApparelSpreadChapter({ section, studies }: ChapterProps) {
   );
 }
 
-/* ── 02. TEXTILE & PRINT: Curated Interactive Fabric Swatch Board ─────────── */
+/* ── 02. TEXTILE & PRINT: Interactive Glass Swatch Studio ─────────────────── */
 
 const paletteStories = [
-  {
-    id: "original",
-    label: "Studio Earth",
-    swatches: null,
-  },
+  { id: "original", label: "Studio Earth", swatches: null },
   {
     id: "indigo-clay",
     label: "Slate & Clay",
@@ -300,15 +299,14 @@ export function TextileSwatchChapter({ section, studies }: ChapterProps) {
   }));
 
   return (
-    <section id={section.id} className="chapter-band chapter-band-warm">
+    <section id={section.id} className="glass-section">
       <div className="section-shell">
         <div className="chapter-head">
           <div>
             <p className="eyebrow">{section.eyebrow}</p>
             <h2>
-              {section.headingLead}
-              <br />
-              <em>{section.headingEm}</em>
+              {section.headingLead}{" "}
+              <span className="heading-muted">{section.headingEm}</span>
             </h2>
           </div>
 
@@ -317,28 +315,26 @@ export function TextileSwatchChapter({ section, studies }: ChapterProps) {
           </div>
         </div>
 
-        {/* Interactive curated fabric board */}
-        <div className="swatch-board">
-          <div className="swatch-board-visual">
+        <div className="glass-surface glass-swatch-studio">
+          <div className="swatch-studio-media">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${activeStudy.slug}-${paletteId}`}
                 initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.99 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
                 <button
                   type="button"
                   className="plate-inspect-trigger"
                   onClick={() => setLightboxIdx(activeIdx)}
                   aria-label={`Inspect ${activeStudy.title} swatch board`}
-                  data-cursor="INSPECT"
                 >
                   <DemoPlate
                     kind={activeStudy.coverKind}
                     swatches={liveSwatches}
-                    stamp={`SWATCH BOARD · ${activeStudy.number} · ${selectedStory.label.toUpperCase()}`}
+                    stamp={`SWATCH · ${activeStudy.number} · ${selectedStory.label.toUpperCase()}`}
                     footnote="INTERACTIVE DEMO COLOURWAY — REPLACE WITH YOUR ARTWORK"
                     imageSrc={activeStudy.coverImageSrc}
                     imageAlt={activeStudy.coverImageAlt ?? activeStudy.title}
@@ -348,93 +344,83 @@ export function TextileSwatchChapter({ section, studies }: ChapterProps) {
             </AnimatePresence>
           </div>
 
-          <div className="swatch-board-sidebar">
-            {/* Print selector tabs */}
-            <div className="swatch-picker-group">
-              <span className="sidebar-label">SELECT SURFACE STUDY</span>
-              <div className="swatch-study-tabs" role="tablist" aria-label="Textile studies">
-                {studies.map((study, idx) => (
-                  <button
-                    key={study.slug}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === activeIdx}
-                    className={idx === activeIdx ? "is-active" : ""}
-                    onClick={() => setActiveIdx(idx)}
-                  >
-                    <span className="tab-num">{study.number}</span>
-                    <span className="tab-title">{study.title}</span>
-                  </button>
-                ))}
+          <div className="swatch-studio-controls">
+            <div>
+              <span className="control-eyebrow">SURFACE STUDY</span>
+              <div className="glass-tab-list" role="tablist" aria-label="Textile studies">
+                {studies.map((study, idx) => {
+                  const selected = idx === activeIdx;
+                  return (
+                    <button
+                      key={study.slug}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      className={`glass-tab-item ${selected ? "is-active" : ""}`}
+                      onClick={() => setActiveIdx(idx)}
+                    >
+                      <span className="tab-num">{study.number}</span>
+                      <span className="tab-title">{study.title}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Live colourway strike-off preview */}
-            <div className="swatch-picker-group">
-              <span className="sidebar-label">PREVIEW COLOURWAY DIRECTION</span>
-              <div className="palette-pills" role="group" aria-label="Demo colourway options">
-                {paletteStories.map((story) => (
-                  <button
-                    key={story.id}
-                    type="button"
-                    className={paletteId === story.id ? "is-active" : ""}
-                    aria-pressed={paletteId === story.id}
-                    onClick={() => setPaletteId(story.id)}
-                  >
-                    {story.label}
-                  </button>
-                ))}
+            <div>
+              <span className="control-eyebrow">COLOURWAY PREVIEW</span>
+              <div className="glass-pill-group" role="group" aria-label="Demo colourway options">
+                {paletteStories.map((story) => {
+                  const active = paletteId === story.id;
+                  return (
+                    <button
+                      key={story.id}
+                      type="button"
+                      className={active ? "is-active" : ""}
+                      aria-pressed={active}
+                      onClick={() => setPaletteId(story.id)}
+                    >
+                      {story.label}
+                    </button>
+                  );
+                })}
               </div>
-              <div className="live-swatch-chips">
+
+              <div className="swatch-chip-grid">
                 {liveSwatches.map((sw) => (
-                  <div key={sw.name} className="live-swatch-chip">
+                  <div key={sw.name} className="glass-swatch-chip">
                     <span style={{ backgroundColor: sw.hex }} aria-hidden="true" />
-                    <small>{sw.name}</small>
+                    <div>
+                      <strong>{sw.name}</strong>
+                      <small>{sw.hex.toUpperCase()}</small>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="swatch-board-summary">
+            <div className="swatch-studio-footer">
               <p>{activeStudy.summary}</p>
-              <div className="lookbook-actions">
-                <Link href={`/work/${activeStudy.slug}`} className="button button-dark">
+              <div className="card-actions">
+                <Link href={`/work/${activeStudy.slug}`} className="btn-primary btn-sm">
                   <span>Open print study</span>
                   <ArrowUpRight size={14} strokeWidth={1.8} />
                 </Link>
                 <button
                   type="button"
-                  className="quiet-inspect-btn"
+                  className="btn-glass btn-sm"
                   onClick={() => setLightboxIdx(activeIdx)}
                 >
                   <Expand size={13} strokeWidth={1.8} />
-                  <span>Full view</span>
+                  <span>Inspect</span>
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Quiet 3-study bottom strip for direct navigation */}
-        <div className="swatch-index-strip">
-          {studies.map((study, idx) => (
-            <Link
-              key={study.slug}
-              href={`/work/${study.slug}`}
-              className={`swatch-strip-item ${idx === activeIdx ? "is-current" : ""}`}
-            >
-              <span>{study.number}</span>
-              <div>
-                <strong>{study.title}</strong>
-                <small>{study.tags.join(" · ")}</small>
-              </div>
-              <ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
-
-        <div className="portfolio-note">
-          <span>DEMO NOTE</span>
+        <div className="glass-note-bar">
+          <span className="note-pill">DEMO NOTE</span>
           <p>{section.note}</p>
         </div>
       </div>
@@ -449,7 +435,7 @@ export function TextileSwatchChapter({ section, studies }: ChapterProps) {
   );
 }
 
-/* ── 03. DESIGN DEVELOPMENT: Technical Studio Dossier Ledger ──────────────── */
+/* ── 03. DESIGN DEVELOPMENT: Glass Technical Dossier ──────────────────────── */
 
 export function DevelopmentDossierChapter({ section, studies }: ChapterProps) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -460,15 +446,14 @@ export function DevelopmentDossierChapter({ section, studies }: ChapterProps) {
   const lightboxItems = toLightboxItems(studies);
 
   return (
-    <section id={section.id} className="chapter-band">
+    <section id={section.id} className="glass-section">
       <div className="section-shell">
         <div className="chapter-head">
           <div>
             <p className="eyebrow">{section.eyebrow}</p>
             <h2>
-              {section.headingLead}
-              <br />
-              <em>{section.headingEm}</em>
+              {section.headingLead}{" "}
+              <span className="heading-muted">{section.headingEm}</span>
             </h2>
           </div>
 
@@ -477,62 +462,54 @@ export function DevelopmentDossierChapter({ section, studies }: ChapterProps) {
           </div>
         </div>
 
-        {/* Editorial studio binder: interactive ledger + live drafting sheet */}
-        <div className="dossier-layout">
-          <div className="dossier-ledger" role="list" aria-label="Design development sheets">
+        <div className="dossier-glass-grid">
+          <div className="dossier-glass-list" role="list" aria-label="Design development sheets">
             {studies.map((study, idx) => {
-              const isSelected = idx === activeIdx;
+              const selected = idx === activeIdx;
               return (
                 <div
                   key={study.slug}
                   role="listitem"
-                  className={`dossier-row ${isSelected ? "is-active" : ""}`}
+                  className={`glass-surface dossier-glass-item ${selected ? "is-active" : ""}`}
                 >
                   <button
                     type="button"
-                    className="dossier-row-btn"
+                    className="dossier-select-btn"
                     onMouseEnter={() => setActiveIdx(idx)}
                     onFocus={() => setActiveIdx(idx)}
                     onClick={() => setActiveIdx(idx)}
-                    aria-pressed={isSelected}
+                    aria-pressed={selected}
                   >
-                    <span className="dossier-num">{study.number}</span>
-                    <div className="dossier-row-copy">
-                      <span className="project-category">{study.categoryLabel}</span>
+                    <span className="dossier-badge">{study.number}</span>
+                    <div className="dossier-item-text">
+                      <span className="pill-label">{study.categoryLabel}</span>
                       <h3>{study.title}</h3>
                       <p>{study.summary}</p>
-                      <span className="dossier-tags">{study.tags.join(" · ")}</span>
                     </div>
                   </button>
-                  <Link
-                    href={`/work/${study.slug}`}
-                    className="dossier-open-link"
-                    aria-label={`Open ${study.title} details`}
-                    data-cursor="OPEN"
-                  >
-                    <span>Open sheet</span>
-                    <ArrowUpRight size={14} strokeWidth={1.8} />
+                  <Link href={`/work/${study.slug}`} className="card-open-link dossier-link">
+                    <span>Open full sheet</span>
+                    <ArrowUpRight size={13} strokeWidth={1.8} />
                   </Link>
                 </div>
               );
             })}
           </div>
 
-          <div className="dossier-preview">
+          <div className="glass-surface dossier-viewer-card">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeStudy.slug}
                 initial={prefersReducedMotion ? undefined : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
               >
                 <button
                   type="button"
                   className="plate-inspect-trigger"
                   onClick={() => setLightboxIdx(activeIdx)}
                   aria-label={`Inspect ${activeStudy.title} full screen`}
-                  data-cursor="INSPECT"
                 >
                   <DemoPlate
                     kind={activeStudy.coverKind}
@@ -544,13 +521,13 @@ export function DevelopmentDossierChapter({ section, studies }: ChapterProps) {
                   />
                 </button>
 
-                <div className="dossier-preview-meta">
+                <div className="dossier-viewer-meta">
                   <div>
                     <small>ACTIVE SHEET · {activeStudy.number}</small>
                     <strong>{activeStudy.title}</strong>
                   </div>
-                  <Link href={`/work/${activeStudy.slug}`} className="text-link">
-                    <span>Full documentation</span>
+                  <Link href={`/work/${activeStudy.slug}`} className="btn-glass btn-sm">
+                    <span>Documentation</span>
                     <ArrowUpRight size={13} strokeWidth={1.8} />
                   </Link>
                 </div>
@@ -559,8 +536,8 @@ export function DevelopmentDossierChapter({ section, studies }: ChapterProps) {
           </div>
         </div>
 
-        <div className="portfolio-note">
-          <span>DEMO NOTE</span>
+        <div className="glass-note-bar">
+          <span className="note-pill">DEMO NOTE</span>
           <p>{section.note}</p>
         </div>
       </div>
