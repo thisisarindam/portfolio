@@ -1,8 +1,40 @@
 /**
- * Shared hidden SVG optical filters for Apple-style Liquid Glass refraction.
- * Applied via CSS backdrop-filter: blur(...) url(#...) in supporting browsers,
- * with a clean frosted-blur fallback everywhere else.
+ * Shared hidden SVG optical filters for Liquid Glass refraction.
+ *
+ * Uses a clean capsule dome displacement map encoded with independent
+ * Red (horizontal warp) and Green (vertical warp) channels via screen
+ * blending so text & backgrounds passing beneath the floating menubar
+ * gently magnify, bow along the curved rim, and stay smoothly blurred.
  */
+
+const CAPSULE_REFRACTION_MAP =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="rx" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgb(255,0,0)"/>
+          <stop offset="12%" stop-color="rgb(185,0,0)"/>
+          <stop offset="32%" stop-color="rgb(142,0,0)"/>
+          <stop offset="50%" stop-color="rgb(128,0,0)"/>
+          <stop offset="68%" stop-color="rgb(114,0,0)"/>
+          <stop offset="88%" stop-color="rgb(71,0,0)"/>
+          <stop offset="100%" stop-color="rgb(0,0,0)"/>
+        </linearGradient>
+        <linearGradient id="ry" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="rgb(0,255,0)"/>
+          <stop offset="24%" stop-color="rgb(0,178,0)"/>
+          <stop offset="50%" stop-color="rgb(0,128,0)"/>
+          <stop offset="76%" stop-color="rgb(0,78,0)"/>
+          <stop offset="100%" stop-color="rgb(0,0,0)"/>
+        </linearGradient>
+      </defs>
+      <rect width="240" height="64" fill="rgb(0,0,128)"/>
+      <rect width="240" height="64" fill="url(#rx)" style="mix-blend-mode:screen"/>
+      <rect width="240" height="64" fill="url(#ry)" style="mix-blend-mode:screen"/>
+    </svg>`
+  );
+
 export default function LiquidGlassDefs() {
   return (
     <svg
@@ -13,33 +45,63 @@ export default function LiquidGlassDefs() {
       style={{ position: "fixed", width: 0, height: 0, pointerEvents: "none" }}
     >
       <defs>
-        {/* Lens refraction for floating navigation capsule & sliding droplet pill */}
+        {/* Dark-tinted menubar curved optical warp (blur + magnify + morph) */}
         <filter
-          id="liquid-glass-lens"
+          id="liquid-menubar-warp"
           x="-12%"
-          y="-12%"
+          y="-24%"
           width="124%"
-          height="124%"
+          height="148%"
           colorInterpolationFilters="sRGB"
         >
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.012 0.018"
-            numOctaves="2"
-            seed="3"
-            result="noise"
+          <feImage
+            href={CAPSULE_REFRACTION_MAP}
+            x="0"
+            y="0"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="none"
+            result="lensMap"
           />
-          <feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise" />
           <feDisplacementMap
             in="SourceGraphic"
-            in2="softNoise"
-            scale="14"
+            in2="lensMap"
+            scale="36"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="warped"
+          />
+          <feGaussianBlur in="warped" stdDeviation="0.55" />
+        </filter>
+
+        {/* Slightly stronger curved dome lens for the gliding active droplet pill */}
+        <filter
+          id="liquid-glass-lens"
+          x="-15%"
+          y="-25%"
+          width="130%"
+          height="150%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feImage
+            href={CAPSULE_REFRACTION_MAP}
+            x="0"
+            y="0"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="none"
+            result="dropletMap"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="dropletMap"
+            scale="44"
             xChannelSelector="R"
             yChannelSelector="G"
           />
         </filter>
 
-        {/* Gentler distortion for larger liquid glass cards and panels */}
+        {/* Gentler optical ripple for larger liquid glass cards */}
         <filter
           id="liquid-glass-pane"
           x="-6%"
