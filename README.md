@@ -31,3 +31,7 @@ The current garment and textile artwork panels are explicitly marked demo placeh
 - Email: maityarindam1010@gmail.com
 - LinkedIn: https://www.linkedin.com/in/arindammaitydesigner/
 - GitHub: https://github.com/thisisarindam
+
+## Vercel preview
+
+This branch is the apparel-first design demo. A new commit triggers a Vercel Preview deployment for review before any changes are merged into `main`.
