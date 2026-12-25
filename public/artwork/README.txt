@@ -17,10 +17,9 @@ HOW TO REPLACE DEMO PLACEHOLDER ARTWORK WITH YOUR OWN FILES
    - Set isPlaceholder: false
    - Inside plates[], set imageSrc and imageAlt for each plate you replace.
 
-4. To replace the placeholder resume PDF:
-   - Save your final CV as public/Arindam-Maity-Resume-Placeholder.pdf
-     (or save with a new name and update resumePath in src/data/portfolio.ts).
-   - Set isResumePlaceholder: false and resumeLabel: "Download resume (PDF)".
+4. To update your resume PDF in the future:
+   - Replace public/Arindam_Maity_CV_2027.pdf (or add a new file and update
+     resumePath / resumeFileName in src/data/portfolio.ts).
 
 Important: Never commit confidential employer artwork, internal PO sheets,
 credentials, or third-party designs without permission.

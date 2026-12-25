@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, Phone } from "lucide-react";
 import { siteProfile } from "@/data/portfolio";
 import { withBasePath } from "@/lib/paths";
 
@@ -55,7 +55,7 @@ export default function SiteFooter() {
               <a
                 className="btn-primary"
                 href={withBasePath(siteProfile.resumePath)}
-                download="Arindam-Maity-Resume-Placeholder.pdf"
+                download={siteProfile.resumeFileName}
               >
                 <Download size={15} strokeWidth={1.8} />
                 <span>{siteProfile.resumeLabel}</span>
@@ -70,6 +70,10 @@ export default function SiteFooter() {
             )}
 
             <div className="social-pill-row">
+              <a href={siteProfile.phoneHref} className="btn-glass btn-sm">
+                <Phone size={13} strokeWidth={1.8} />
+                <span>{siteProfile.phone}</span>
+              </a>
               <a href={siteProfile.linkedin} target="_blank" rel="noreferrer" className="btn-glass btn-sm">
                 <span>LinkedIn</span>
                 <ArrowUpRight size={13} strokeWidth={1.8} />
@@ -78,20 +82,13 @@ export default function SiteFooter() {
                 <span>GitHub</span>
                 <ArrowUpRight size={13} strokeWidth={1.8} />
               </a>
-              <a
-                href={`mailto:${siteProfile.email}?subject=Resume%20%26%20Portfolio%20Request`}
-                className="btn-glass btn-sm"
-              >
-                <span>Request CV</span>
-                <ArrowUpRight size={13} strokeWidth={1.8} />
-              </a>
             </div>
           </div>
         </div>
 
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} {siteProfile.name}</span>
-          <span>Apparel Graphics · Textile Prints · Design Development</span>
+          <span>Apparel Graphics · Textile Prints · AI Integration &amp; Automation</span>
           <Link href="/#top">Back to top ↑</Link>
         </div>
       </div>

@@ -2,18 +2,22 @@ export const siteProfile = {
   name: "Arindam Maity",
   monogram: "AM",
   role: "Apparel Graphic Designer",
+  secondaryRole: "AI Integration & Automation",
+  tagline: "Garment Graphics · Textile Prints · Vector Artwork · AI-Assisted Tools",
+  summary:
+    "Apparel graphic designer with 4+ years of experience creating vector-based garment graphics, textile prints, illustrations and production-ready artwork for menswear and wider apparel categories. Skilled in CorelDRAW, Adobe Illustrator and Photoshop, CAD mockups, spot-colour separation and print preparation. Also uses AI coding assistants to develop practical tools for fashion competitor research and workflow improvement.",
   location: "Kolkata, West Bengal, India",
   availability: "Open to apparel design opportunities",
+  phone: "+91 8013154154",
+  phoneHref: "tel:+918013154154",
   email: "maityarindam1010@gmail.com",
   linkedin: "https://www.linkedin.com/in/arindammaitydesigner/",
   github: "https://github.com/thisisarindam",
-  /**
-   * Replace public/Arindam-Maity-Resume-Placeholder.pdf with your final PDF
-   * and update this path or keep the same filename.
-   */
-  resumePath: "/Arindam-Maity-Resume-Placeholder.pdf",
-  resumeLabel: "Download resume (placeholder)",
-  isResumePlaceholder: true,
+  languages: ["Bengali", "English", "Hindi"],
+  resumePath: "/Arindam_Maity_CV_2027.pdf",
+  resumeFileName: "Arindam_Maity_CV_2027.pdf",
+  resumeLabel: "Download Resume (PDF)",
+  isResumePlaceholder: false,
 };
 
 export type DisciplineId =
@@ -666,104 +670,144 @@ export interface AiPrototype {
   summary: string;
   myRole: string;
   note: string;
+  githubUrl?: string;
 }
 
 export const aiPrototypes: AiPrototype[] = [
   {
     number: "01",
-    title: "DesignTrack",
-    tag: "WORKFLOW TRACKING PROTOTYPE",
-    status: "Internal workflow concept",
+    title: "VM Compliance Scanner",
+    tag: "VISUAL MERCHANDISING PROTOTYPE",
+    status: "AI-assisted prototype",
     summary:
-      "An internal purchase-order and design workflow tracking system prototyped to give design and coordination tasks clearer visibility across stages.",
+      "Independent AI-assisted prototype for reviewing retail visual-merchandising materials and generating structured audit checks.",
     myRole:
-      "Mapped the apparel workflow bottleneck, defined fields and statuses, tested prototypes daily and refined usability using AI coding assistants.",
-    note: "No confidential employer records, PO numbers or internal data are published here.",
+      "Defined visual merchandising review criteria, tested outputs against real audit scenarios and iterated on the structured checklist format using AI coding assistants.",
+    note: "Presented strictly as a practical retail audit prototype rather than an enterprise software product.",
+    githubUrl: "https://github.com/thisisarindam/vmppt",
   },
   {
     number: "02",
-    title: "VM Compliance Scanner",
-    tag: "VISUAL MERCHANDISING PROTOTYPE",
-    status: "AI-assisted experiment",
+    title: "Fashion Competitor Research Tools",
+    tag: "PRODUCT RESEARCH UTILITIES",
+    status: "AI-assisted tools",
     summary:
-      "A practical prototype exploring how AI-assisted image review can help structure visual merchandising checks and retail display audits.",
+      "Tools built and iterated with AI coding assistants to collect competitor product listings and organise research data for fashion design planning.",
     myRole:
-      "Shaped the visual audit checklist, supplied reference criteria, tested edge cases and iterated on the review format with AI assistance.",
-    note: "Presented strictly as a retail audit prototype rather than a commercial enterprise system.",
+      "Defined the product attributes relevant to apparel design teams, structured outputs for visual review and guided iterative improvements with AI assistants.",
+    note: "Focused on supporting apparel competitor research and faster collection planning.",
+    githubUrl: "https://github.com/thisisarindam/.dscraper",
   },
   {
     number: "03",
-    title: "Fashion Competitor Research Tools",
-    tag: "PRODUCT RESEARCH UTILITIES",
-    status: "Working research experiments",
+    title: "DesignTrack",
+    tag: "INTERNAL WORKFLOW CONTRIBUTION",
+    status: "Internal workflow contribution",
     summary:
-      "Web-based fashion product research and data-collection tools created to gather and organise publicly visible style, colour and pricing references faster.",
+      "An internal purchase-order and design-tracking workflow built to improve stage visibility across design and coordination tasks.",
     myRole:
-      "Defined the research attributes relevant to apparel design teams, structured outputs for visual review and guided tool iteration with AI assistants.",
-    note: "Focused on supporting design research and faster moodboard/range comparisons.",
-  },
-  {
-    number: "04",
-    title: "Experimental AI-Assisted Apps",
-    tag: "PROCESS DIGITISATION",
-    status: "Ongoing exploration",
-    summary:
-      "Small utility prototypes testing how structured prompts, lightweight web interfaces and digitised checklists can remove repetitive studio admin.",
-    myRole:
-      "Identified day-to-day friction points, framed practical requirements and evaluated what genuinely helps an apparel design team.",
-    note: "All software prototypes are built with AI coding assistants to complement my core apparel design practice.",
+      "Contributed to requirements definition, role-based workflow rules, Excel data validation needs and user testing for the internal tracker.",
+    note: "No confidential employer records, PO numbers or internal data are published here.",
   },
 ];
 
-export const experienceList = [
+export interface ExperienceItem {
+  period: string;
+  company: string;
+  role: string;
+  highlights: string[];
+}
+
+export const experienceList: ExperienceItem[] = [
   {
-    period: "2024 — PRESENT",
-    company: "Citi Style · RGS Fashions Pvt Ltd.",
-    role: "Apparel Graphic Design",
-    detail:
-      "Garment graphics, vector artwork, colourways, CAD mockups and production-ready artwork preparation alongside practical workflow improvement initiatives.",
+    period: "MAY 2024 — PRESENT",
+    company: "CITISTYLE (RG'S Fashions Pvt Ltd.)",
+    role: "Graphic Designer (Apparel)",
+    highlights: [
+      "Developed garment graphics, print concepts and contemporary apparel artwork across product categories, from initial concepts to production-ready technical files.",
+      "Created vector artwork, CAD mockups and print-ready files using CorelDRAW, Adobe Illustrator and Photoshop, with attention to colour separation and production requirements.",
+      "Used AI coding assistants to build and iterate practical tools for collecting and organising competitor product information for fashion research and design planning.",
+      "Contributed to an internal purchase-order and design-tracking workflow through requirements definition, role-based rules, Excel validation needs and user testing.",
+    ],
   },
   {
-    period: "2022 — 2024",
-    company: "Outdoor Textiles Company",
-    role: "Menswear Graphic Design",
-    detail:
-      "Menswear placement graphics, textile print concepts, illustration work, colour separation and print-house ready artwork handoff.",
+    period: "AUGUST 2022 — APRIL 2024",
+    company: "Outdoor Textile Company",
+    role: "Graphic Designer (Menswear)",
+    highlights: [
+      "Developed menswear garment illustrations, graphic concepts and print artwork tailored to menswear collections.",
+      "Created scalable vector graphics and production-ready textile-print artwork, including spot-colour separation and technical file preparation.",
+    ],
+  },
+];
+
+export interface EducationItem {
+  year: string;
+  qualification: string;
+  institution: string;
+}
+
+export const educationList: EducationItem[] = [
+  {
+    year: "2022",
+    qualification: "Diploma in Graphic & Web Design",
+    institution: "Maya Academy of Advanced Cinematics (MAAC)",
+  },
+  {
+    year: "2015",
+    qualification: "Bachelor of Arts",
+    institution: "Kishore Bharati Bhagini Nivedita College, University of Calcutta",
+  },
+  {
+    year: "2011",
+    qualification: "Higher Secondary",
+    institution: "Vidyanagar MP School, WBCHSE",
+  },
+  {
+    year: "2009",
+    qualification: "Secondary",
+    institution: "Vidyanagar MP School, WBBSE",
   },
 ];
 
 export const skillGroups = [
   {
     number: "01",
-    title: "Apparel & Textile Craft",
+    title: "Apparel & Textile Design",
     items: [
-      "Apparel & garment graphic design",
-      "Menswear graphic design",
-      "Textile prints & surface graphics",
-      "Repeat patterns & seasonal colourways",
-      "Vector artwork & garment illustrations",
+      "Apparel graphics & menswear graphics",
+      "Garment illustrations & vector artwork",
+      "Textile prints & repeat concepts",
+      "CAD mockups & placement sheets",
+      "Spot-colour separation & print preparation",
     ],
   },
   {
     number: "02",
-    title: "Design Development & Tools",
+    title: "Design Software",
     items: [
       "CorelDRAW",
       "Adobe Illustrator",
       "Adobe Photoshop",
-      "CAD mockups & placement sheets",
-      "Spot-colour separation & production prep",
     ],
   },
   {
     number: "03",
-    title: "AI & Workflow Integration",
+    title: "AI & Workflow Tools",
     items: [
-      "AI-assisted application prototyping",
-      "Fashion competitor research workflows",
-      "Workflow digitisation & requirements framing",
-      "Prompt iteration & practical user testing",
-      "Design-to-process problem solving",
+      "Generative AI tools & prompt engineering",
+      "AI-assisted application development",
+      "Prototype development",
+      "Workflow automation & competitor research",
+    ],
+  },
+  {
+    number: "04",
+    title: "Web Foundations (Working Familiarity)",
+    items: [
+      "HTML & CSS",
+      "JavaScript",
+      "Bootstrap",
     ],
   },
 ];

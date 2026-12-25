@@ -1291,6 +1291,24 @@ h2 {
 .dark-detail-label { display: block; margin-bottom: 6px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; color: rgba(245, 245, 247, 0.56); }
 .dark-glass-panel-inner p { margin: 0; font-size: 13.5px; line-height: 1.7; color: rgba(245, 245, 247, 0.82); }
 .dark-glass-panel-inner small { display: block; margin-top: 10px; font-size: 11.5px; color: rgba(245, 245, 247, 0.54); }
+.dark-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 12px;
+  font-weight: 500;
+  color: #f5f5f7;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.dark-repo-link:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
 
 /* ── 06. ABOUT & TOOLKIT ──────────────────────────────────────────────────── */
 
@@ -1354,7 +1372,76 @@ h2 {
 .experience-glass-row small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 .experience-glass-row p { margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
 
+.language-pills { margin-top: 20px; }
+.language-label { display: block; margin-bottom: 8px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--muted); }
+.language-pills > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.lang-pill {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.exp-highlights {
+  margin: 10px 0 0;
+  padding: 0 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.exp-highlights li {
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.education-glass-panel {
+  margin-top: 24px;
+  padding: 32px 40px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 52px;
+  align-items: start;
+}
+.education-head h3 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.education-row {
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+.edu-year {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+}
+.education-row strong { display: block; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.education-row small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
 .toolkit-glass-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.toolkit-glass-grid.toolkit-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .toolkit-glass-card { padding: 26px; }
 .toolkit-num { font-size: 11px; font-weight: 700; color: var(--muted-soft); }
 .toolkit-glass-card h3 { margin: 8px 0 14px; font-size: 18px; font-weight: 600; }
@@ -1522,6 +1609,7 @@ h2 {
   .dossier-glass-grid,
   .obsidian-header,
   .about-glass-panel,
+  .education-glass-panel,
   .contact-glass-card,
   .study-brief-card {
     grid-template-columns: 1fr;
@@ -1602,14 +1690,18 @@ h2 {
   .glass-pair-grid,
   .process-glass-grid,
   .toolkit-glass-grid,
+  .toolkit-glass-grid.toolkit-four,
   .study-spec-grid,
   .plates-glass-grid,
   .study-pagination,
   .swatch-chip-grid { grid-template-columns: 1fr; }
   .plate-glass-card.is-wide { grid-column: span 1; }
   .about-glass-panel,
+  .education-glass-panel,
   .contact-glass-card,
   .study-brief-card { padding: 24px; }
+  .education-row { grid-template-columns: 1fr; gap: 8px; align-items: start; }
+  .edu-year { width: fit-content; }
   .experience-glass-row { grid-template-columns: 1fr; gap: 10px; }
   .dossier-link { margin-left: 0; }
   .pagination-glass.is-next { text-align: left; align-items: flex-start; }

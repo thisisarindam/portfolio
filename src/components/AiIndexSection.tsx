@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { aiPrototypes } from "@/data/portfolio";
 
 export default function AiIndexSection() {
@@ -81,6 +81,17 @@ export default function AiIndexSection() {
                         <div>
                           <span className="dark-detail-label">OVERVIEW</span>
                           <p>{item.summary}</p>
+                          {item.githubUrl && (
+                            <a
+                              href={item.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="dark-repo-link"
+                            >
+                              <span>View on GitHub</span>
+                              <ArrowUpRight size={13} strokeWidth={1.8} />
+                            </a>
+                          )}
                         </div>
                         <div>
                           <span className="dark-detail-label">MY CONTRIBUTION</span>

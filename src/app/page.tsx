@@ -10,6 +10,7 @@ import AiIndexSection from "@/components/AiIndexSection";
 import MotionReveal from "@/components/MotionReveal";
 import {
   disciplineSections,
+  educationList,
   experienceList,
   getStudiesByDiscipline,
   siteProfile,
@@ -117,7 +118,7 @@ export default function Home() {
         {/* ── 05. AI & TECHNOLOGY (Obsidian Glass Band) ──────────────── */}
         <AiIndexSection />
 
-        {/* ── 06. ABOUT ──────────────────────────────────────────────── */}
+        {/* ── 06. ABOUT, EXPERIENCE, EDUCATION & SKILLS ──────────────── */}
         <section id="about" className="glass-section">
           <div className="section-shell">
             <div className="glass-surface about-glass-panel">
@@ -134,6 +135,14 @@ export default function Home() {
                 <p className="portrait-meta">
                   {siteProfile.name} · {siteProfile.location}
                 </p>
+                <div className="language-pills" aria-label="Languages spoken">
+                  <span className="language-label">LANGUAGES</span>
+                  <div>
+                    {siteProfile.languages.map((lang) => (
+                      <span key={lang} className="lang-pill">{lang}</span>
+                    ))}
+                  </div>
+                </div>
               </MotionReveal>
 
               <MotionReveal delay={0.06} className="about-copy-col">
@@ -141,22 +150,7 @@ export default function Home() {
                   Apparel is the core.{" "}
                   <span className="heading-muted">Curiosity expands it.</span>
                 </h2>
-                <p className="about-lead">
-                  I&apos;m Arindam Maity, an apparel graphic designer based in
-                  Kolkata, India, with over four years of professional experience
-                  across commercial apparel and menswear design.
-                </p>
-                <p className="about-body">
-                  My craft centres on vector-based garment graphics, placement
-                  artwork, textile prints, colourways, CAD mockups, spot-colour
-                  separation and production-ready artwork preparation using
-                  CorelDRAW, Adobe Illustrator and Adobe Photoshop.
-                </p>
-                <p className="about-body">
-                  Alongside design, I explore AI-assisted prototyping to digitise
-                  tracking, organise fashion competitor research and simplify
-                  visual review workflows.
-                </p>
+                <p className="about-lead">{siteProfile.summary}</p>
 
                 <div className="experience-glass-list">
                   {experienceList.map((exp) => (
@@ -165,7 +159,11 @@ export default function Home() {
                       <div>
                         <strong>{exp.company}</strong>
                         <small>{exp.role}</small>
-                        <p>{exp.detail}</p>
+                        <ul className="exp-highlights">
+                          {exp.highlights.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
                   ))}
@@ -173,8 +171,27 @@ export default function Home() {
               </MotionReveal>
             </div>
 
-            {/* Toolkit Glass Bento Row */}
-            <div className="toolkit-glass-grid" aria-label="Core skills and tools">
+            {/* Education Glass Panel */}
+            <MotionReveal className="glass-surface education-glass-panel">
+              <div className="education-head">
+                <p className="eyebrow">EDUCATION</p>
+                <h3>Academic &amp; design foundation</h3>
+              </div>
+              <div className="education-list">
+                {educationList.map((edu) => (
+                  <div className="education-row" key={`${edu.year}-${edu.qualification}`}>
+                    <span className="edu-year">{edu.year}</span>
+                    <div>
+                      <strong>{edu.qualification}</strong>
+                      <small>{edu.institution}</small>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </MotionReveal>
+
+            {/* Skills & Expertise Glass Grid (4 groups matching CV) */}
+            <div className="toolkit-glass-grid toolkit-four" aria-label="Skills and expertise">
               {skillGroups.map((group) => (
                 <MotionReveal key={group.number} className="glass-surface toolkit-glass-card">
                   <span className="toolkit-num">{group.number}</span>

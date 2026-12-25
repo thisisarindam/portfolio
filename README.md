@@ -25,7 +25,7 @@ All current artwork visuals are explicitly labelled **DEMO PLACEHOLDER** studio 
 
 1. Place your approved artwork images (JPG, PNG or WebP) inside `public/artwork/`.
 2. Update the matching study in `src/data/portfolio.ts` (`coverImageSrc`, `coverImageAlt`, `plates[].imageSrc`, and set `isPlaceholder: false`).
-3. Replace `public/Arindam-Maity-Resume-Placeholder.pdf` with your final CV PDF (and update `resumeLabel` / `isResumePlaceholder` in `src/data/portfolio.ts`).
+3. Your latest resume PDF is stored at `public/Arindam_Maity_CV_2027.pdf` (wired to the Contact download button via `resumePath` in `src/data/portfolio.ts`).
 
 Do not publish confidential employer artwork, internal PO records, credentials or third-party designs without permission.
 
