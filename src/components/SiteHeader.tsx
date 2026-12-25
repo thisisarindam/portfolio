@@ -86,10 +86,11 @@ export default function SiteHeader() {
   }, [menuOpen]);
 
   const dockLinks = navLinks.filter((item) => item.mobileDock);
+  const isOverDark = activeId === "ai-technology";
 
   return (
     <>
-      <header className={`glass-nav-wrapper ${scrolled ? "is-scrolled" : ""}`}>
+      <header className={`glass-nav-wrapper ${scrolled ? "is-scrolled" : ""} ${isOverDark ? "is-over-dark" : ""}`}>
         <div className="lg-nav-shell">
           <Link
             className="lg-brand-pill"
@@ -196,7 +197,7 @@ export default function SiteHeader() {
       </header>
 
       {/* Mobile Bottom Floating Liquid Glass Tab Capsule (just like the reference video!) */}
-      <nav className="lg-mobile-dock" aria-label="Quick navigation">
+      <nav className={`lg-mobile-dock ${isOverDark ? "is-over-dark" : ""}`} aria-label="Quick navigation">
         {dockLinks.map((item) => {
           const Icon = item.Icon;
           const isActive = activeId === item.id;
