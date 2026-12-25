@@ -1,17 +1,33 @@
-# Modern Design & Dev Portfolio
+# Arindam Maity — Apparel Design & AI Integration Portfolio
 
-A premium, interactive, and responsive portfolio website showcasing garments & apparel design, AI automation, and web development.
+A responsive, editorial-style portfolio for an apparel graphic designer working across garment graphics, textile print development, production-ready artwork and AI-assisted workflow prototyping.
 
-## Tech Stack
-- **Framework:** Next.js 16 (App Router)
-- **Styling:** Tailwind CSS (v4)
-- **Animations:** GSAP & ScrollTrigger, Lenis (Smooth Scroll), Framer Motion
-- **Database (Optional):** PostgreSQL (Drizzle ORM)
-- **Deployment:** GitHub Pages (via GitHub Actions)
+## Stack
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Custom responsive CSS
+- Static export for simple hosting
 
-## Deployment to GitHub Pages
-This project is configured for automated static deployment via GitHub Actions:
-- **Static Export:** Enabled via `next.config.ts` (`output: 'export'`).
-- **Automation Workflow:** Located in `.github/workflows/deploy.yml`.
+## Local development
+```bash
+npm install
+npm run dev
+```
 
-Every push to the `main` branch compiles the TSX assets and deploys the static site automatically.
+Open http://localhost:3000.
+
+## Build
+```bash
+npm run build
+```
+
+The site uses Next.js static export. Vercel serves it at the root path. The GitHub Pages workflow sets `GITHUB_PAGES=true` to preserve the existing `/portfolio` base path.
+
+## Portfolio content note
+The current garment and textile artwork panels are explicitly marked demo placeholders. Replace them with original, approved portfolio artwork before treating the website as a finished portfolio. Do not publish confidential employer artwork, internal data, or third-party designs without permission.
+
+## Contact
+- Email: maityarindam1010@gmail.com
+- LinkedIn: https://www.linkedin.com/in/arindammaitydesigner/
+- GitHub: https://github.com/thisisarindam
