@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
+import LiquidGlassDefs from "@/components/LiquidGlassDefs";
 import "./globals.css";
 
 const inter = Inter({
@@ -48,15 +49,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
       <body>
+        <LiquidGlassDefs />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        {/* Soft luminous ambient backdrop for frosted glass refraction */}
-        <div className="ambient-stage" aria-hidden="true">
-          <span className="ambient-orb orb-a" />
-          <span className="ambient-orb orb-b" />
-          <span className="ambient-orb orb-c" />
-          <span className="ambient-orb orb-d" />
+        {/* Crisp daylight studio canvas with soft color fields behind the liquid glass */}
+        <div className="liquid-backdrop" aria-hidden="true">
+          <span className="lg-field field-coral" />
+          <span className="lg-field field-sky" />
+          <span className="lg-field field-sage" />
+          <span className="lg-field field-peach" />
+          <span className="lg-field field-slate" />
         </div>
         {children}
       </body>

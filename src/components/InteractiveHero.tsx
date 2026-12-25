@@ -16,10 +16,10 @@ export default function InteractiveHero() {
     offset: ["start start", "end start"],
   });
 
-  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 0.97]);
-  const stageY = useTransform(scrollYProgress, [0, 1], [0, -28]);
-  const leftFloatY = useTransform(scrollYProgress, [0, 1], [0, -48]);
-  const rightFloatY = useTransform(scrollYProgress, [0, 1], [0, -34]);
+  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 0.975]);
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+  const leftFloatY = useTransform(scrollYProgress, [0, 1], [0, -42]);
+  const rightFloatY = useTransform(scrollYProgress, [0, 1], [0, -30]);
 
   const featuredStudy = portfolioStudies[0];
   const textileSample = portfolioStudies[3];
@@ -28,9 +28,9 @@ export default function InteractiveHero() {
     <section ref={sectionRef} className="apple-hero section-shell" aria-label="Introduction">
       <motion.div
         className="hero-top-copy"
-        initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
+        initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="glass-status-pill">
           <span className="status-dot" aria-hidden="true" />
@@ -68,8 +68,14 @@ export default function InteractiveHero() {
         </div>
       </motion.div>
 
-      {/* Luminous Floating Liquid-Glass Showcase Stage */}
+      {/* Luminous Floating Liquid-Glass Showcase Stage with subtle refracting print washes underneath */}
       <div className="hero-glass-stage">
+        <div className="hero-refract-underlay" aria-hidden="true">
+          <span className="refract-band band-coral" />
+          <span className="refract-band band-blue" />
+          <span className="refract-band band-sage" />
+        </div>
+
         <motion.div
           className="hero-glass-window"
           style={prefersReducedMotion ? undefined : { scale: stageScale, y: stageY }}
@@ -99,7 +105,7 @@ export default function InteractiveHero() {
           </Link>
         </motion.div>
 
-        {/* Floating glass textile swatch chip */}
+        {/* Translucent floating liquid-glass textile chip */}
         <motion.div
           className="floating-glass-card float-left"
           style={prefersReducedMotion ? undefined : { y: leftFloatY }}
@@ -115,7 +121,7 @@ export default function InteractiveHero() {
           </Link>
         </motion.div>
 
-        {/* Floating glass production spec chip */}
+        {/* Translucent floating liquid-glass production chip */}
         <motion.div
           className="floating-glass-card float-right"
           style={prefersReducedMotion ? undefined : { y: rightFloatY }}

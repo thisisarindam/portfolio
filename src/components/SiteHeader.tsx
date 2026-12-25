@@ -2,28 +2,45 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import {
+  Home,
+  Layers,
+  Mail,
+  Menu,
+  Shirt,
+  Sparkles,
+  SwatchBook,
+  User,
+  X,
+} from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteProfile } from "@/data/portfolio";
 
 const navLinks = [
-  { label: "Apparel", id: "apparel-graphics", href: "/#apparel-graphics" },
-  { label: "Textile", id: "textile-print", href: "/#textile-print" },
-  { label: "Development", id: "design-development", href: "/#design-development" },
-  { label: "AI & Tech", id: "ai-technology", href: "/#ai-technology" },
-  { label: "About", id: "about", href: "/#about" },
-  { label: "Contact", id: "contact", href: "/#contact" },
+  { label: "Home", id: "top", href: "/#top", Icon: Home, mobileDock: true },
+  { label: "Apparel", id: "apparel-graphics", href: "/#apparel-graphics", Icon: Shirt, mobileDock: true },
+  { label: "Textile", id: "textile-print", href: "/#textile-print", Icon: SwatchBook, mobileDock: true },
+  { label: "Dev", id: "design-development", href: "/#design-development", Icon: Layers, mobileDock: false },
+  { label: "AI", id: "ai-technology", href: "/#ai-technology", Icon: Sparkles, mobileDock: true },
+  { label: "About", id: "about", href: "/#about", Icon: User, mobileDock: false },
+  { label: "Contact", id: "contact", href: "/#contact", Icon: Mail, mobileDock: true },
 ];
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState<string>("");
+  const [activeId, setActiveId] = useState<string>("top");
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 28);
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y < 260) {
+        setActiveId("top");
+      } else if (
+        window.innerHeight + y >=
+        document.documentElement.scrollHeight - 80
+      ) {
         setActiveId("contact");
       }
     };
@@ -33,7 +50,7 @@ export default function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = navLinks.map((l) => l.id);
+    const sectionIds = navLinks.map((l) => l.id).filter((id) => id !== "top");
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -41,6 +58,10 @@ export default function SiteHeader() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY < 220) {
+          setActiveId("top");
+          return;
+        }
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -48,7 +69,7 @@ export default function SiteHeader() {
           setActiveId(visible[0].target.id);
         }
       },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.05, 0.25, 0.5] }
+      { rootMargin: "-22% 0px -54% 0px", threshold: [0.05, 0.2, 0.45] }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -64,92 +85,147 @@ export default function SiteHeader() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
+  const dockLinks = navLinks.filter((item) => item.mobileDock);
+
   return (
-    <header className={`glass-nav-wrapper ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="glass-nav-bar">
-        <Link
-          className="wordmark"
-          href="/"
-          aria-label={`${siteProfile.name} home`}
-          onClick={() => setMenuOpen(false)}
-        >
-          <span className="wordmark-mark">{siteProfile.monogram}</span>
-          <span className="wordmark-name">{siteProfile.name}</span>
-        </Link>
-
-        <nav className="main-nav" aria-label="Main navigation">
-          {navLinks.map((item) => {
-            const isActive = activeId === item.id;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={isActive ? "is-active" : ""}
-                aria-current={isActive ? "true" : undefined}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="activeNavPill"
-                    className="nav-active-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  />
-                )}
-                <span className="nav-link-text">{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="header-right">
-          <a
-            className="header-cta"
-            href={`mailto:${siteProfile.email}?subject=Apparel%20Design%20Portfolio%20Enquiry`}
+    <>
+      <header className={`glass-nav-wrapper ${scrolled ? "is-scrolled" : ""}`}>
+        <div className="lg-nav-shell">
+          <Link
+            className="lg-brand-pill"
+            href="/"
+            aria-label={`${siteProfile.name} home`}
+            onClick={() => {
+              setActiveId("top");
+              setMenuOpen(false);
+            }}
           >
-            Connect
-          </a>
+            <span className="wordmark-mark">{siteProfile.monogram}</span>
+            <span className="wordmark-name">{siteProfile.name}</span>
+          </Link>
 
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            {menuOpen ? <X size={18} strokeWidth={1.8} /> : <Menu size={18} strokeWidth={1.8} />}
-          </button>
-        </div>
-      </div>
+          {/* Iconic Liquid Glass Capsule Tab Bar with Sliding Prismatic Droplet */}
+          <nav className="lg-capsule-nav" aria-label="Main navigation">
+            {navLinks.map((item) => {
+              const Icon = item.Icon;
+              const isActive = activeId === item.id;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`lg-tab ${isActive ? "is-active" : ""}`}
+                  aria-current={isActive ? "true" : undefined}
+                  onClick={() => setActiveId(item.id)}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="liquidDropletDesktop"
+                      className="lg-droplet"
+                      transition={{
+                        type: "spring",
+                        stiffness: 340,
+                        damping: 26,
+                        mass: 0.72,
+                      }}
+                    />
+                  )}
+                  <Icon size={16} strokeWidth={isActive ? 2.2 : 1.8} className="lg-tab-icon" />
+                  <span className="lg-tab-label">{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.nav
-            id="mobile-navigation"
-            className="mobile-nav"
-            aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
+          <div className="header-right">
             <a
-              className="mobile-nav-email"
+              className="lg-connect-pill"
               href={`mailto:${siteProfile.email}?subject=Apparel%20Design%20Portfolio%20Enquiry`}
             >
-              {siteProfile.email}
+              Connect
             </a>
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </header>
+
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <X size={18} strokeWidth={1.8} /> : <Menu size={18} strokeWidth={1.8} />}
+            </button>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.nav
+              id="mobile-navigation"
+              className="mobile-nav lg-pane"
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0, y: -10, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.97 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {navLinks.map((item) => {
+                const Icon = item.Icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => {
+                      setActiveId(item.id);
+                      setMenuOpen(false);
+                    }}
+                  >
+                    <Icon size={16} strokeWidth={1.8} />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+              <a
+                className="mobile-nav-email"
+                href={`mailto:${siteProfile.email}?subject=Apparel%20Design%20Portfolio%20Enquiry`}
+              >
+                {siteProfile.email}
+              </a>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </header>
+
+      {/* Mobile Bottom Floating Liquid Glass Tab Capsule (just like the reference video!) */}
+      <nav className="lg-mobile-dock" aria-label="Quick navigation">
+        {dockLinks.map((item) => {
+          const Icon = item.Icon;
+          const isActive = activeId === item.id;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`lg-mobile-tab ${isActive ? "is-active" : ""}`}
+              aria-current={isActive ? "true" : undefined}
+              onClick={() => setActiveId(item.id)}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="liquidDropletMobile"
+                  className="lg-droplet"
+                  transition={{
+                    type: "spring",
+                    stiffness: 340,
+                    damping: 26,
+                    mass: 0.72,
+                  }}
+                />
+              )}
+              <Icon size={19} strokeWidth={isActive ? 2.2 : 1.75} className="lg-tab-icon" />
+              <span className="lg-tab-label">{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+    </>
   );
 }
