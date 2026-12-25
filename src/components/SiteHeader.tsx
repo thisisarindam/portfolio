@@ -30,11 +30,20 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("top");
+  const [isOverDark, setIsOverDark] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
+      const aiEl = document.getElementById("ai-technology");
+      if (aiEl) {
+        const rect = aiEl.getBoundingClientRect();
+        // Flip menubar ink to white strictly while its center sits over the dark obsidian section
+        setIsOverDark(rect.top <= 48 && rect.bottom >= 28);
+      } else {
+        setIsOverDark(false);
+      }
       if (y < 260) {
         setActiveId("top");
       } else if (
@@ -86,7 +95,6 @@ export default function SiteHeader() {
   }, [menuOpen]);
 
   const dockLinks = navLinks.filter((item) => item.mobileDock);
-  const isOverDark = activeId === "ai-technology";
 
   return (
     <>

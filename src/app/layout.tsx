@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
-import LiquidGlassDefs from "@/components/LiquidGlassDefs";
 import "./globals.css";
 
 const inter = Inter({
@@ -49,7 +48,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
       <body>
-        <LiquidGlassDefs />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
