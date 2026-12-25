@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DM_Sans, Playfair_Display } from "next/font/google";
+import EditorialCursor from "@/components/EditorialCursor";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
+        <EditorialCursor />
         {children}
       </body>
     </html>

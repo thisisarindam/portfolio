@@ -218,13 +218,33 @@ function RepeatBotanicalArt({ swatches }: { swatches: Swatch[] }) {
   );
 }
 
+function isLightHex(hex: string): boolean {
+  const clean = hex.replace("#", "");
+  if (clean.length !== 6) return false;
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return (r * 299 + g * 587 + b * 114) / 1000 > 155;
+}
+
 function ColourwayStudyArt({ swatches }: { swatches: Swatch[] }) {
-  const bands = [
-    { bg: swatches[3]?.hex ?? "#e4dccd", fg: "#2a3b32", dot: swatches[1]?.hex ?? "#a85d44", label: "CW · 01" },
-    { bg: swatches[2]?.hex ?? "#5b7464", fg: "#efe9dd", dot: swatches[0]?.hex ?? "#b88a55", label: "CW · 02" },
-    { bg: swatches[1]?.hex ?? "#a85d44", fg: "#f4ede2", dot: "#26332c", label: "CW · 03" },
-    { bg: "#26332c", fg: "#d8c4a0", dot: swatches[1]?.hex ?? "#b56f52", label: "CW · 04" },
+  const c1 = swatches[3]?.hex ?? "#e4dccd";
+  const c2 = swatches[2]?.hex ?? "#5b7464";
+  const c3 = swatches[1]?.hex ?? "#a85d44";
+  const c4 = swatches[0]?.hex ?? "#26332c";
+
+  const rawBands = [
+    { bg: c1, dot: c3, label: "CW · 01" },
+    { bg: c2, dot: c4, label: "CW · 02" },
+    { bg: c3, dot: c4, label: "CW · 03" },
+    { bg: c4, dot: c3, label: "CW · 04" },
   ];
+
+  const bands = rawBands.map((b) => ({
+    ...b,
+    fg: isLightHex(b.bg) ? "#1d2822" : "#f3efe6",
+    pillBg: isLightHex(b.bg) ? "rgba(29,40,34,0.08)" : "rgba(255,255,255,0.14)",
+  }));
 
   return (
     <svg viewBox="0 0 560 400" className="plate-svg" role="img" aria-label="Demo placeholder: four-column colourway print matrix">
@@ -237,7 +257,7 @@ function ColourwayStudyArt({ swatches }: { swatches: Swatch[] }) {
               <circle cx="0" cy="0" r="10" fill={band.dot} />
             </g>
           ))}
-          <rect x="24" y="338" width="92" height="24" fill="rgba(255,255,255,0.16)" stroke={band.fg} strokeOpacity="0.4" />
+          <rect x="24" y="338" width="92" height="24" fill={band.pillBg} stroke={band.fg} strokeOpacity="0.48" />
           <text x="70" y="354" textAnchor="middle" fill={band.fg} fontSize="9" fontWeight="700" letterSpacing="2">
             {band.label}
           </text>

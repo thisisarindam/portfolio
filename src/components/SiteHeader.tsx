@@ -3,26 +3,58 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { siteProfile } from "@/data/portfolio";
 
 const navLinks = [
-  { num: "01", label: "Apparel", href: "/#apparel-graphics" },
-  { num: "02", label: "Textile", href: "/#textile-print" },
-  { num: "03", label: "Development", href: "/#design-development" },
-  { num: "05", label: "AI & Tech", href: "/#ai-technology" },
-  { num: "06", label: "About", href: "/#about" },
-  { num: "07", label: "Contact", href: "/#contact" },
+  { num: "01", label: "Apparel", id: "apparel-graphics", href: "/#apparel-graphics" },
+  { num: "02", label: "Textile", id: "textile-print", href: "/#textile-print" },
+  { num: "03", label: "Development", id: "design-development", href: "/#design-development" },
+  { num: "05", label: "AI & Tech", id: "ai-technology", href: "/#ai-technology" },
+  { num: "06", label: "About", id: "about", href: "/#about" },
+  { num: "07", label: "Contact", id: "contact", href: "/#contact" },
 ];
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState<string>("");
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = navLinks.map((l) => l.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!elements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.05, 0.25, 0.5] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -49,7 +81,12 @@ export default function SiteHeader() {
 
         <nav className="main-nav" aria-label="Main navigation">
           {navLinks.map((item) => (
-            <Link key={item.href} href={item.href}>
+            <Link
+              key={item.href}
+              href={item.href}
+              className={activeId === item.id ? "is-active" : ""}
+              aria-current={activeId === item.id ? "true" : undefined}
+            >
               {item.label}
             </Link>
           ))}
@@ -75,6 +112,13 @@ export default function SiteHeader() {
           </button>
         </div>
       </div>
+
+      {/* Razor-thin reading progress hairline */}
+      <motion.div
+        className="reading-progress"
+        style={{ scaleX }}
+        aria-hidden="true"
+      />
 
       {menuOpen && (
         <nav

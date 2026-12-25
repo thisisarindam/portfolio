@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import DemoPlate from "@/components/artwork/DemoPlate";
-import {
-  getStudyBySlug,
-  portfolioStudies,
-} from "@/data/portfolio";
+import StudyPlateShowcase from "@/components/StudyPlateShowcase";
+import { getStudyBySlug, portfolioStudies } from "@/data/portfolio";
+import { notFound } from "next/navigation";
 
 interface StudyPageProps {
   params: Promise<{ slug: string }>;
@@ -65,7 +62,7 @@ export default async function StudyDetailPage({ params }: StudyPageProps) {
           </span>
         </div>
 
-        {/* Hero header */}
+        {/* Magazine masthead hero */}
         <section className="section-shell study-hero">
           <p className="eyebrow">
             {study.number} / {study.categoryLabel}
@@ -86,126 +83,15 @@ export default async function StudyDetailPage({ params }: StudyPageProps) {
           )}
         </section>
 
-        {/* Lead full-width visual plate */}
-        <section className="section-shell study-cover-plate">
-          <DemoPlate
-            kind={study.coverKind}
-            swatches={study.swatches}
-            stamp={`COVER PLATE · ${study.number}`}
-            footnote={
-              study.isPlaceholder
-                ? "DEMO VISUAL — REPLACE WITH YOUR ARTWORK"
-                : "ORIGINAL PORTFOLIO ARTWORK"
-            }
-            imageSrc={study.coverImageSrc}
-            imageAlt={study.coverImageAlt ?? study.title}
-          />
-          <div className="study-swatch-bar">
-            {study.swatches.map((sw) => (
-              <div key={sw.name} className="study-swatch-item">
-                <span
-                  className="swatch-chip"
-                  style={{ backgroundColor: sw.hex }}
-                  aria-hidden="true"
-                />
-                <div>
-                  <strong>{sw.name}</strong>
-                  <small>{sw.hex.toUpperCase()}</small>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Editorial brief specification grid */}
-        <section className="section-shell study-brief">
-          <div className="study-brief-heading">
-            <p className="eyebrow">PROJECT DOCUMENTATION</p>
-            <h2>
-              Design thinking &amp;
-              <br />
-              <em>production notes.</em>
-            </h2>
-          </div>
-
-          <dl className="study-spec-grid">
-            <div>
-              <dt>Design objective</dt>
-              <dd>{study.objective}</dd>
-            </div>
-            <div>
-              <dt>Category</dt>
-              <dd>{study.category}</dd>
-            </div>
-            <div>
-              <dt>My contribution</dt>
-              <dd>{study.contribution}</dd>
-            </div>
-            <div>
-              <dt>Design development</dt>
-              <dd>{study.development}</dd>
-            </div>
-            <div>
-              <dt>Software used</dt>
-              <dd className="software-list">
-                {study.software.map((tool) => (
-                  <span key={tool}>{tool}</span>
-                ))}
-              </dd>
-            </div>
-            <div>
-              <dt>Final application / production considerations</dt>
-              <dd>{study.production}</dd>
-            </div>
-          </dl>
-        </section>
-
-        {/* Multi-plate artwork gallery */}
-        <section className="study-plates-band">
-          <div className="section-shell">
-            <div className="plates-heading">
-              <p className="eyebrow">PRESENTATION PLATES</p>
-              <h2>
-                Artwork, mockups &amp;
-                <br />
-                <em>development sheets.</em>
-              </h2>
-            </div>
-
-            <div className="plates-grid">
-              {study.plates.map((plate) => (
-                <figure
-                  key={plate.id}
-                  className={`plate-slot ${plate.aspect === "wide" ? "is-wide" : ""}`}
-                >
-                  <DemoPlate
-                    kind={plate.kind}
-                    swatches={study.swatches}
-                    stamp={plate.label}
-                    footnote={
-                      plate.imageSrc
-                        ? "ORIGINAL ARTWORK"
-                        : "DEMO SLOT — DROP IMAGE IN PUBLIC/ARTWORK/"
-                    }
-                    imageSrc={plate.imageSrc}
-                    imageAlt={plate.imageAlt ?? plate.label}
-                  />
-                  <figcaption>
-                    <strong>{plate.label}</strong>
-                    <span>{plate.caption}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* Interactive cover plate, story brief & varied plate rhythm with lightbox */}
+        <StudyPlateShowcase study={study} />
 
         {/* Previous / Next study navigation */}
         <nav
           className="section-shell study-pagination"
           aria-label="Previous and next portfolio study"
         >
-          <Link href={`/work/${prevStudy.slug}`} className="pagination-link">
+          <Link href={`/work/${prevStudy.slug}`} className="pagination-link" data-cursor="PREV">
             <span className="pagination-label">
               <ArrowLeft size={13} strokeWidth={1.8} /> PREVIOUS STUDY
             </span>
@@ -217,6 +103,7 @@ export default async function StudyDetailPage({ params }: StudyPageProps) {
           <Link
             href={`/work/${nextStudy.slug}`}
             className="pagination-link is-next"
+            data-cursor="NEXT"
           >
             <span className="pagination-label">
               NEXT STUDY <ArrowRight size={13} strokeWidth={1.8} />
