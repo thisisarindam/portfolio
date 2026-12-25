@@ -170,7 +170,7 @@ export default function SiteHeader() {
           {menuOpen && (
             <motion.nav
               id="mobile-navigation"
-              className="mobile-nav lg-pane"
+              className="mobile-nav"
               aria-label="Mobile navigation"
               initial={{ opacity: 0, y: -10, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}

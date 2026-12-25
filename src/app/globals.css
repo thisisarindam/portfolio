@@ -369,15 +369,23 @@ button:focus-visible {
   width: min(500px, 100%);
   margin: 10px auto 0;
   padding: 10px;
+  border-radius: var(--radius-xl);
   background: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(17, 17, 20, 0.05) 100%
+    160deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(235, 235, 240, 0.30) 52%,
+    rgba(17, 17, 20, 0.06) 100%
   );
-  -webkit-backdrop-filter: blur(20px) brightness(0.95) saturate(175%);
-  backdrop-filter: blur(20px) brightness(0.95) saturate(175%);
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 0 22px 52px rgba(17, 17, 20, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: blur(6px) brightness(0.94) contrast(1.04) saturate(180%);
+  backdrop-filter: blur(6px) brightness(0.94) contrast(1.04) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    0 18px 42px rgba(17, 17, 20, 0.11),
+    0 3px 10px rgba(17, 17, 20, 0.05),
+    inset 0 1.2px 1.2px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1.5px rgba(17, 17, 20, 0.06),
+    inset 2.5px 0 6px rgba(90, 182, 255, 0.18),
+    inset -2.5px 0 6px rgba(255, 108, 132, 0.18);
 }
 .mobile-nav a {
   display: flex;
@@ -403,11 +411,12 @@ button:focus-visible {
   display: none;
 }
 
-/* Adaptive ink contrast over the dark 05 AI obsidian band (keeps same 6% tint & 40% blur) */
+/* Adaptive ink contrast over the dark 05 AI obsidian band (keeps same 6% tint & 6px blur) */
 .is-over-dark .lg-brand-pill,
 .is-over-dark .lg-connect-pill,
 .is-over-dark .mobile-menu-btn,
 .is-over-dark .lg-capsule-nav,
+.is-over-dark .mobile-nav,
 .lg-mobile-dock.is-over-dark {
   border-color: rgba(255, 255, 255, 0.24);
 }
@@ -415,8 +424,14 @@ button:focus-visible {
 .is-over-dark .lg-connect-pill,
 .is-over-dark .mobile-menu-btn,
 .is-over-dark .lg-tab,
+.is-over-dark .mobile-nav a,
 .lg-mobile-dock.is-over-dark .lg-mobile-tab {
   color: rgba(245, 245, 247, 0.92);
+}
+.is-over-dark .mobile-nav a:hover { background: rgba(255, 255, 255, 0.10); }
+.is-over-dark .mobile-nav-email {
+  border-top-color: rgba(255, 255, 255, 0.16);
+  color: rgba(245, 245, 247, 0.72) !important;
 }
 .is-over-dark .wordmark-mark {
   background: #f5f5f7;
